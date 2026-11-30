@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.1.8](https://github.com/runapi-ai/deepseek/releases/tag/v0.1.8) - 2026-11-30
+
+### Added
+- Add deepseek-v4-pro-0813 to the supported model list.
+- Add deepseek-v4.1-flash-1017 to the supported model list with Chat Completions and Anthropic Messages coverage.
+
+
 ## [v0.1.7](https://github.com/runapi-ai/deepseek/releases/tag/v0.1.7) - 2026-10-22
 
 ### Changed

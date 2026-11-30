@@ -179,6 +179,8 @@ Use model `deepseek-v4-pro`, `deepseek-v4-flash`, or
 | `deepseek-v4-flash-vision-exp` | Historical compatibility alias, not a separate vision model |
 | `deepseek-v4-pro` | Higher-quality DeepSeek text and reasoning tasks |
 | `deepseek-v4-flash` | Compatibility alias for Flash |
+| `deepseek-v4.1-flash-1017` | Pinned V4.1 Flash 1017 revision; Chat Completions and Messages only |
+| `deepseek-v4-pro-0813` | Pinned V4 Pro 0813 revision |
 
 ## Consistent cross-protocol subset
 
