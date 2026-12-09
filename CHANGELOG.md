@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.1.9](https://github.com/runapi-ai/deepseek/releases/tag/v0.1.9) - 2026-12-09
+
+### Changed
+- Document the DeepSeek Search endpoint (POST /v1/tools/search) and clarify the Anthropic Messages image content block format.
+
+
 ## [v0.1.8](https://github.com/runapi-ai/deepseek/releases/tag/v0.1.8) - 2026-11-30
 
 ### Added

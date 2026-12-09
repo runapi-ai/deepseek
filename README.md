@@ -24,8 +24,10 @@
 Call the DeepSeek API through RunAPI with OpenAI-compatible clients or
 Anthropic-compatible Messages clients. Point clients at `https://runapi.ai/v1`
 for Chat Completions and Responses, or `https://runapi.ai` for `/v1/messages`, send
-`deepseek-flash`, `deepseek-v4-pro`, `deepseek-v4-flash`, or `deepseek-v4-flash-vision-exp`, and pay
-through one RunAPI balance.
+`deepseek-flash`, `deepseek-v4.1-flash-1017`, `deepseek-v4-pro`,
+`deepseek-v4-pro-0813`, `deepseek-v4-flash`, or `deepseek-v4-flash-vision-exp`,
+or call `POST /v1/tools/search` for DeepSeek Search, and pay through one RunAPI
+balance.
 This skill teaches Claude Code, Codex, Gemini CLI, Cursor, and 50+ agents how
 to wire DeepSeek requests through RunAPI.
 
@@ -167,9 +169,28 @@ ANTHROPIC_API_KEY=YOUR_RUNAPI_TOKEN \
 claude
 ```
 
-Use model `deepseek-v4-pro`, `deepseek-v4-flash`, or
-`deepseek-v4-flash-vision-exp` when calling
-`POST /v1/messages`.
+Use model `deepseek-flash`, `deepseek-v4.1-flash-1017`, `deepseek-v4-pro`,
+`deepseek-v4-pro-0813`, `deepseek-v4-flash`, or `deepseek-v4-flash-vision-exp`
+when calling `POST /v1/messages`.
+
+## DeepSeek Search
+
+Run synchronous web search with `POST /v1/tools/search`. Omit `model` (the path
+selects DeepSeek Search). `query` is required (1–128 characters); optional
+fields are `count` (integer 1–50), `ori_question` (1–128 characters or `null`),
+`localization` (string), and `need_content` (boolean). An empty `results` array
+incurs no charge.
+
+```bash
+curl -X POST "https://runapi.ai/v1/tools/search" \
+  -H "Authorization: Bearer YOUR_RUNAPI_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "DeepSeek V4 release",
+    "count": 5,
+    "need_content": true
+  }'
+```
 
 ## Supported DeepSeek models
 
@@ -184,9 +205,12 @@ Use model `deepseek-v4-pro`, `deepseek-v4-flash`, or
 
 ## Consistent cross-protocol subset
 
-- All models support text input, sync responses, SSE terminal events,
-  canonical token Usage, and protocol-specific public errors on Chat,
-  Responses, and Messages.
+- `deepseek-v4.1-flash-1017` supports Chat Completions and Anthropic Messages
+  only. All other DeepSeek models (`deepseek-flash`, `deepseek-v4-pro`,
+  `deepseek-v4-pro-0813`, `deepseek-v4-flash`, and
+  `deepseek-v4-flash-vision-exp`) support text input, sync responses, SSE
+  terminal events, canonical token Usage, and protocol-specific public errors on
+  Chat, Responses, Messages, and Gemini `contents`.
 - Flash supports one custom function and one serial call/result lifecycle.
   Omit `tool_choice`; automatic selection is supported.
 - Do not send tools to Pro or Vision Exp when consistent behavior is required. Multiple or
