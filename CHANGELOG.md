@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.1.10](https://github.com/runapi-ai/deepseek/releases/tag/v0.1.10) - 2026-12-22
+
+### Added
+- Add pinned deepseek-v4.1-flash-1214 discovery across all four compatibility protocols.
+
+
 ## [v0.1.9](https://github.com/runapi-ai/deepseek/releases/tag/v0.1.9) - 2026-12-09
 
 ### Changed

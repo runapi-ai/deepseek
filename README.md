@@ -24,7 +24,7 @@
 Call the DeepSeek API through RunAPI with OpenAI-compatible clients or
 Anthropic-compatible Messages clients. Point clients at `https://runapi.ai/v1`
 for Chat Completions and Responses, or `https://runapi.ai` for `/v1/messages`, send
-`deepseek-flash`, `deepseek-v4.1-flash-1017`, `deepseek-v4-pro`,
+`deepseek-flash`, `deepseek-v4.1-flash-1214`, `deepseek-v4.1-flash-1017`, `deepseek-v4-pro`,
 `deepseek-v4-pro-0813`, `deepseek-v4-flash`, or `deepseek-v4-flash-vision-exp`,
 or call `POST /v1/tools/search` for DeepSeek Search, and pay through one RunAPI
 balance.
@@ -54,8 +54,8 @@ Install the deepseek skill for me:
 
 ## Use DeepSeek on RunAPI
 
-The current official revision is DeepSeek-V4.1-Flash-1017, updated on
-2026-10-17. V4.1 Flash first launched on 2026-09-10. Use `deepseek-flash`;
+The current official revision is DeepSeek-V4.1-Flash-1214, updated on
+2026-12-14. V4.1 Flash first launched on 2026-09-10. Use `deepseek-flash`;
 `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` remain compatibility
 names. The official upgrade does not establish the revision of every RunAPI
 service option. Third-party versions remain unconfirmed unless separately
@@ -169,7 +169,7 @@ ANTHROPIC_API_KEY=YOUR_RUNAPI_TOKEN \
 claude
 ```
 
-Use model `deepseek-flash`, `deepseek-v4.1-flash-1017`, `deepseek-v4-pro`,
+Use model `deepseek-flash`, `deepseek-v4.1-flash-1214`, `deepseek-v4.1-flash-1017`, `deepseek-v4-pro`,
 `deepseek-v4-pro-0813`, `deepseek-v4-flash`, or `deepseek-v4-flash-vision-exp`
 when calling `POST /v1/messages`.
 
@@ -196,18 +196,23 @@ curl -X POST "https://runapi.ai/v1/tools/search" \
 
 | Model ID | Notes |
 |---|---|
-| `deepseek-flash` | Current V4.1 Flash 1017 official revision for fast text and reasoning |
+| `deepseek-flash` | Current V4.1 Flash 1214 official revision for fast text and reasoning |
 | `deepseek-v4-flash-vision-exp` | Historical compatibility alias, not a separate vision model |
 | `deepseek-v4-pro` | Higher-quality DeepSeek text and reasoning tasks |
 | `deepseek-v4-flash` | Compatibility alias for Flash |
+| `deepseek-v4.1-flash-1214` | Pinned V4.1 Flash 1214 revision; all four compatibility protocols |
 | `deepseek-v4.1-flash-1017` | Pinned V4.1 Flash 1017 revision; Chat Completions and Messages only |
 | `deepseek-v4-pro-0813` | Pinned V4 Pro 0813 revision |
+
+The pinned `deepseek-v4.1-flash-1214` revision supports Chat Completions,
+Anthropic Messages, Responses and Gemini generateContent (including streaming).
+Use `deepseek-flash` for floating Flash revisions. See [Pricing](https://runapi.ai/models/deepseek/v4.1-flash-1214).
 
 ## Consistent cross-protocol subset
 
 - `deepseek-v4.1-flash-1017` supports Chat Completions and Anthropic Messages
   only. All other DeepSeek models (`deepseek-flash`, `deepseek-v4-pro`,
-  `deepseek-v4-pro-0813`, `deepseek-v4-flash`, and
+  `deepseek-v4-pro-0813`, `deepseek-v4.1-flash-1214`, `deepseek-v4-flash`, and
   `deepseek-v4-flash-vision-exp`) support text input, sync responses, SSE
   terminal events, canonical token Usage, and protocol-specific public errors on
   Chat, Responses, Messages, and Gemini `contents`.
